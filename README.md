@@ -2,11 +2,11 @@
 
 **让 LINUX DO，多一点纸上的阅读感。**
 
-暖纸色、墨色文字与陶土色点缀，为 [LINUX DO](https://linux.do/) 带来 Claude 风格的阅读体验。支持浅色与深色模式，中文正文优先使用思源宋体，Tampermonkey 版另支持按需展开楼中楼与本地头衔 / 资质显示。
+暖纸色、墨色文字与陶土色点缀，为 [LINUX DO](https://linux.do/) 带来 Claude 风格的阅读体验。支持浅色与深色模式，Tampermonkey 版另支持按需展开楼中楼与本地头衔 / 资质显示。
 
 **简体中文** · [English](README.en.md)
 
-[安装 Tampermonkey 版](https://raw.githubusercontent.com/TakiGuan/linuxdo-theme/main/linux-do-claude.user.js) · [安装 Stylus 版](https://raw.githubusercontent.com/TakiGuan/linuxdo-theme/main/linux-do-claude.user.css) · [反馈问题](https://github.com/TakiGuan/linuxdo-theme/issues)
+[安装 Tampermonkey 版](https://raw.githubusercontent.com/Leega0/linuxdo-theme/main/linux-do-claude.user.js) · [安装 Stylus 版](https://raw.githubusercontent.com/Leega0/linuxdo-theme/main/linux-do-claude.user.css)
 
 ![LD Claude Theme 预览：浅色与深色阅读界面，以及展开的楼中楼回复](docs/assets/theme-preview.png)
 
@@ -15,7 +15,7 @@
 ## 为阅读留出空间
 
 - **白天温润，夜晚沉静。** 暖纸色与深墨色两套配色，跟随论坛的浅色、深色或自动设置。
-- **中文有宋体的韵味。** 正文、主题详情标题与楼中楼优先使用思源宋体，西文搭配 Anthropic Serif。界面使用 Anthropic Sans 与系统中文字体。
+- **统一的阅读背景。** 侧栏、留白与正文使用同一底色，保留选中和悬停提示。
 - **讨论就在原楼层下面。** Tampermonkey 版点击回复数即可展开讨论，支持嵌套回复与继续加载，随时回到原楼。
 - **本地自定义头衔与资质。** Tampermonkey 版在个人账号设置页提供独立小区块，可在本机显示「种子用户」「premium」等头衔（自动触发站内全息渐变特效）与自定义资质图标，不提交服务器。
 - **保留熟悉的论坛。** 沿用原有导航、帖子顺序、编辑器和字号设置，保留分类色与有意义的状态色。支持 Default 与 Horizon 主题布局。
@@ -24,11 +24,11 @@
 
 | | Tampermonkey 版 | Stylus 版 |
 | --- | --- | --- |
-| 浅色 / 深色主题与字体 | 支持 | 支持 |
+| 浅色 / 深色主题 | 支持 | 支持 |
 | 按需展开楼中楼 | 支持 | 不包含 |
 | 本地头衔与资质 | 支持 | 不包含 |
 | 适合 | 想要主题、楼中楼与本地头衔 | 只想调整外观 |
-| 安装入口 | [安装脚本](https://raw.githubusercontent.com/TakiGuan/linuxdo-theme/main/linux-do-claude.user.js) | [安装样式](https://raw.githubusercontent.com/TakiGuan/linuxdo-theme/main/linux-do-claude.user.css) |
+| 安装入口 | [安装脚本](https://raw.githubusercontent.com/Leega0/linuxdo-theme/main/linux-do-claude.user.js) | [安装样式](https://raw.githubusercontent.com/Leega0/linuxdo-theme/main/linux-do-claude.user.css) |
 
 1. 安装对应扩展：[Tampermonkey](https://www.tampermonkey.net/) 或 [Stylus](https://github.com/openstyles/stylus)。
 2. 点击上方安装入口，在扩展中确认安装。
@@ -68,15 +68,9 @@ Tampermonkey 版在点击回复数后才加载内容。回复仍保留在论坛�
 
 </details>
 
-## 字体与兼容性
+## 兼容性
 
-| 区域 | 字体选择 |
-| --- | --- |
-| 导航、按钮、帖子列表 | Anthropic Sans，中文回退到系统字体、苹方或微软雅黑 |
-| 正文、详情标题、楼中楼 | Anthropic Serif，中文按 `Noto Serif CJK SC → Noto Serif SC → SimSun` 回退 |
-| 代码 | 系统等宽字体 |
-
-中文字体需已安装在本机，主题不会下载或安装它们。推荐安装 **Noto Serif SC（思源宋体）**。字号沿用论坛主题与个人设置，不额外缩放文字。
+字体和字号沿用论坛与系统设置，主题不加载字体。
 
 请使用当前版本的 Chrome、Edge、Firefox 或 Safari。样式依赖现代 CSS 特性，已记录的浏览器验证主要来自 Chromium，手机验证使用窄屏模拟。外观与字体渲染可能因系统及论坛主题而不同。
 
@@ -84,7 +78,7 @@ Tampermonkey 版在点击回复数后才加载内容。回复仍保留在论坛�
 
 主题仅作用于 `https://linux.do/`。脚本声明的扩展权限只有 `GM_addStyle`。楼中楼在展开时使用现有登录会话读取本站回复，不自动发帖。本地头衔与资质设置仅保存在本机 `localStorage`，不会提交到论坛服务器，自定义资质图片地址仅允许 `https://`。
 
-西文字体从 Anthropic 官方资源域名 `assets-proxy.anthropic.com` 加载。若请求失败，会回退到本地字体。仓库不包含这些专有字体文件，也不加载远程 CSS。
+从上游版本切换时，请使用上方链接重新安装，并确保只启用一份主题。
 
 ## 开发与验证
 
@@ -97,11 +91,11 @@ node check.mjs
 node test-identity.mjs
 ```
 
-修改源文件后重新构建，并提交 `linux-do-claude.user.css` 与 `linux-do-claude.user.js` 两个安装文件。检查覆盖共享 CSS、配色、字体顺序与资源地址。
+修改源文件后重新构建，并提交 `linux-do-claude.user.css` 与 `linux-do-claude.user.js` 两个安装文件。检查覆盖共享 CSS、配色、默认字体与更新地址。
 
 | 文件 | 用途 |
 | --- | --- |
-| `claude.css` / `typography.css` | 主题样式与字体 |
+| `claude.css` | 主题样式 |
 | `inline-replies.mjs` / `inline-replies.css` | 楼中楼交互与样式 |
 | `local-identity.mjs` / `local-identity.css` | 本地头衔与资质设置及展示 |
 | `build.mjs` | 生成两种安装格式 |
@@ -126,7 +120,7 @@ node test-replies.mjs
 
 ## 致谢与许可
 
-主题复用了 [KIY7086/LINUX-DO-Theme](https://github.com/KIY7086/LINUX-DO-Theme) 的六组组件样式，配色参考 [yuyinws/v2ex-theme](https://github.com/yuyinws/v2ex-theme) v1.6.0，西文字体来自 Claude.ai 的公开资源。两站结构不同，本项目并非 V2EX 布局的像素级复刻。
+主题复用了 [KIY7086/LINUX-DO-Theme](https://github.com/KIY7086/LINUX-DO-Theme) 的六组组件样式，配色参考 [yuyinws/v2ex-theme](https://github.com/yuyinws/v2ex-theme) v1.6.0。两站结构不同，本项目并非 V2EX 布局的像素级复刻。
 
 项目采用 [GPL-3.0](LICENSE)。上游版本、字体许可和资源来源见 [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md)。这是非官方社区主题，与 LINUX DO、V2EX 或 Anthropic 无隶属关系。
 

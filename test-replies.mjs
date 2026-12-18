@@ -24,13 +24,13 @@ const article = (number = 12, topic = 42, count = 3) => `
 const fixture = `<!doctype html><html lang="zh-CN" style="color-scheme:light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
   <style>
     * { box-sizing:border-box } body { margin:0; font-size:16px }
-    header { padding:18px 24px; border-bottom:1px solid var(--vc-line); font:600 18px var(--vc-ui) }
+    header { padding:18px 24px; border-bottom:1px solid var(--vc-line); font:600 18px system-ui }
     main { max-width:820px; margin:36px auto; padding:0 24px }
-    h1 { font:600 26px var(--vc-reading); margin:0 0 12px }
-    .fixture-note { color:var(--vc-muted); font:14px var(--vc-ui); margin-bottom:32px }
+    h1 { font:600 26px system-ui; margin:0 0 12px }
+    .fixture-note { color:var(--vc-muted); font:14px system-ui; margin-bottom:32px }
     article { padding:24px 0; border-top:1px solid var(--vc-line) }
-    .names { display:flex; justify-content:space-between; font:14px var(--vc-ui) }
-    .cooked { font:18px/1.85 var(--vc-reading); color:var(--vc-ink) }
+    .names { display:flex; justify-content:space-between; font:14px system-ui }
+    .cooked { font:18px/1.85 system-ui; color:var(--vc-ink) }
     .post-menu-area { display:flex; align-items:center; justify-content:space-between }
     button { font:inherit; color:inherit; background:transparent; border:0; cursor:pointer }
     a { text-decoration:none } @media(max-width:600px) { main{padding:0 16px;margin:24px auto} h1{font-size:22px} }

@@ -2,6 +2,12 @@
 
 Theme checks before v1.3.0 used the public, signed-out LINUX DO site through the existing local proxy on 2026-11-28. The inline-reply feature has separate local-fixture evidence below. No account settings, posts, or replies were changed. Browser controls were exercised only in temporary test contexts.
 
+## v1.5.0 Unified background and native fonts
+
+- Injected the generated CSS on LINUX DO topic 3208166 in Tabbit. The sidebar, body and post contents matched in light mode (`#fffefa`) and with a temporary dark color scheme (`#1e1d1a`).
+- The heading, sidebar and post retained the site's computed font family and widths. The shared CSS contains no font faces, family overrides or resource URLs.
+- Build, userscript syntax, shared CSS and local identity checks passed. Extension updates and mobile rendering were not exercised.
+
 ## v1.3.1 Chinese reading font priority
 
 - Topic detail headings, post bodies, and inline reply bodies share the reading stack, which now prefers Noto Serif CJK SC, then Noto Serif SC, then SimSun for Chinese glyphs. Songti SC has been removed from that stack.
