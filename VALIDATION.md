@@ -2,6 +2,13 @@
 
 Theme checks before v1.3.0 used the public, signed-out LINUX DO site through the existing local proxy on 2026-11-28. The inline-reply feature has separate local-fixture evidence below. No account settings, posts, or replies were changed. Browser controls were exercised only in temporary test contexts.
 
+## Claude Paper for V2EX 1.0.0
+
+- Tabbit loaded the public home page and topic 1265458 on both v2ex.com and www.v2ex.com. Injected the built CSS, temporarily switching the document theme attribute, night class and native stylesheet media without writing preferences.
+- Explicit light and dark produced #fffefa and #1e1d1a cards. Auto followed both emulated OS preferences. The topic-specific night background needed a more specific color rule. Its native background image remains.
+- Compared font family, size, weight, line height, padding, margin and bounding rectangles with the CSS off and on. No differences across elements with nonzero width (1,435–1,752 per page). [Light](docs/assets/v2ex-light.png) and [dark](docs/assets/v2ex-dark.png) show the same home page region.
+- The two installers share one CSS payload. Extension installation, automatic upgrade, signed-in pages and mobile layouts were not tested.
+
 ## v1.5.1 Manager display names
 
 - Compared both installers with 1.5.0. The payloads, namespace, update URLs, userscript base name, download URL, grants and site scope are unchanged. The userscript adds English and Chinese display names.

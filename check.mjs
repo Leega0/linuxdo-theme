@@ -47,3 +47,30 @@ for (const [source, ext] of [[script, 'js'], [usercss, 'css']]) {
   assert.equal(source.match(/@updateURL\s+(\S+)/)[1], url);
 }
 console.log('PASS: shared CSS, 13 palette pairs, unified paper, native fonts and update URLs.');
+
+const v2Script = read('v2ex-claude.user.js').toString();
+const v2Style = read('v2ex-claude.user.css').toString();
+const styles = [];
+runInNewContext(v2Script, { GM_addStyle: s => styles.push(s) }, { timeout: 1000 });
+assert.equal(styles.length, 1);
+const [v2] = styles;
+const hosts = ['https://www.v2ex.com/', 'https://v2ex.com/'];
+assert.deepEqual([...v2Script.matchAll(/@match\s+(\S+)/g)].map(m => m[1]), hosts.map(h => h + '*'));
+assert.deepEqual([...v2Script.matchAll(/@grant\s+(\S+)/g)].map(m => m[1]), ['GM_addStyle']);
+const scope = hosts.map(h => `url-prefix("${h}")`).join(', ');
+assert.equal(v2Style.slice(v2Style.indexOf('@-moz-document')), `@-moz-document ${scope} {\n${v2}\n}\n`);
+for (const [source, ext] of [[v2Script, 'js'], [v2Style, 'css']]) {
+  const url = 'https://raw.githubusercontent.com/Leega0/linuxdo-theme/main/v2ex-claude.user.' + ext;
+  assert.equal(source.match(/@updateURL\s+(\S+)/)[1], url);
+  if (ext === 'js') assert.equal(source.match(/@downloadURL\s+(\S+)/)[1], url);
+  assert.equal(source.match(/@name\s+(.+)/)[1], 'Claude Paper for V2EX');
+  assert.equal(source.match(/@namespace\s+(\S+)/)[1], 'local.v2ex-claude-paper');
+}
+assert.equal(v2Script.match(/@version\s+(\S+)/)[1], v2Style.match(/@version\s+(\S+)/)[1]);
+assert.doesNotMatch(v2, /@import|url\s*\(|@font-face/i);
+for (const [, property, value] of v2.matchAll(/(?<=[{;])\s*([\w-]+)\s*:\s*([^;{}]+);?/g)) {
+  assert.match(property, /^(?:--vc-[\w-]+|--[\w-]+-color|--color-[\w-]+|color|background-color|border(?:-left)?-color|background-image)$/);
+  if (property === 'background-image') assert.match(value, /^linear-gradient\(/);
+}
+assert(v2.includes('data-site-theme="dark"') && v2.includes('prefers-color-scheme: dark'));
+console.log('PASS: V2EX scope, shared color rules and independent update URLs.');

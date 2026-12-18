@@ -88,4 +88,55 @@ GM_addStyle(${JSON.stringify(css)});
 `;
 writeFileSync(file('linux-do-claude.user.css'), usercss);
 writeFileSync(file('linux-do-claude.user.js'), userscript);
-console.log('Built Stylus and Tampermonkey editions with native fonts.');
+
+// V2EX switches data-site-theme independently of the OS. Resolve the shared
+// light-dark pairs here so we never change color-scheme or native controls.
+const v2Rules = readFileSync(file('v2ex.css'), 'utf8');
+const pairs = [...v2Rules.matchAll(/var\((--vc-[\w-]+)\)/g)].map(m => m[1]);
+const palette = [...new Set(pairs)].map(name => {
+  const token = tokens.find(t => t.trimStart().startsWith(name + ':'));
+  const [, light, dark] = token.match(/light-dark\((#\w+), (#\w+)\)/);
+  return [name, light, dark];
+});
+const colors = index => palette.map(row => `  ${row[0]}: ${row[index]};`).join('\n');
+const v2CSS = `:root {
+${colors(1)}
+}
+:root[data-site-theme="dark"] {
+${colors(2)}
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-site-theme="light"]) {
+${colors(2).replace(/^/gm, '  ')}
+  }
+}
+${v2Rules}`;
+const v2Root = 'https://raw.githubusercontent.com/Leega0/linuxdo-theme/main/v2ex-claude.user.';
+const v2Meta = `@name         Claude Paper for V2EX
+@namespace    local.v2ex-claude-paper
+@version      1.0.0
+@description  Paper colors for V2EX, following the site's light, dark or automatic theme.
+@license      GPL-3.0
+@homepageURL  https://github.com/Leega0/linuxdo-theme
+@updateURL    ${v2Root}`;
+writeFileSync(file('v2ex-claude.user.css'), `/* ==UserStyle==
+${v2Meta}css
+==/UserStyle== */
+
+@-moz-document url-prefix("https://www.v2ex.com/"), url-prefix("https://v2ex.com/") {
+${v2CSS}
+}
+`);
+writeFileSync(file('v2ex-claude.user.js'), `// ==UserScript==
+${v2Meta.replace(/^/gm, '// ')}js
+// @downloadURL  ${v2Root}js
+// @match        https://www.v2ex.com/*
+// @match        https://v2ex.com/*
+// @grant        GM_addStyle
+// @run-at       document-start
+// @noframes
+// ==/UserScript==
+
+GM_addStyle(${JSON.stringify(v2CSS)});
+`);
+console.log('Built separate Stylus and Tampermonkey installers for LinuxDo and V2EX.');

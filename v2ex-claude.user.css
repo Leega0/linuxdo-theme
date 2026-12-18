@@ -1,0 +1,125 @@
+/* ==UserStyle==
+@name         Claude Paper for V2EX
+@namespace    local.v2ex-claude-paper
+@version      1.0.0
+@description  Paper colors for V2EX, following the site's light, dark or automatic theme.
+@license      GPL-3.0
+@homepageURL  https://github.com/Leega0/linuxdo-theme
+@updateURL    https://raw.githubusercontent.com/Leega0/linuxdo-theme/main/v2ex-claude.user.css
+==/UserStyle== */
+
+@-moz-document url-prefix("https://www.v2ex.com/"), url-prefix("https://v2ex.com/") {
+:root {
+  --vc-sheet: #fffefa;
+  --vc-fill: #f3f0e8;
+  --vc-hover: #eeeadf;
+  --vc-ink: #141413;
+  --vc-line: #e8e6dc;
+  --vc-clay: #973f28;
+  --vc-clay-tint: #f7e7dd;
+  --vc-control: #8e877a;
+  --vc-muted: #625e55;
+  --vc-canvas: #faf9f5;
+  --vc-action: #973f28;
+  --vc-on-action: #fffefa;
+  --vc-action-hover: #7b321f;
+}
+:root[data-site-theme="dark"] {
+  --vc-sheet: #1e1d1a;
+  --vc-fill: #282621;
+  --vc-hover: #312d27;
+  --vc-ink: #faf9f5;
+  --vc-line: #37342d;
+  --vc-clay: #f0a88e;
+  --vc-clay-tint: #3a2820;
+  --vc-control: #82796b;
+  --vc-muted: #b0aea5;
+  --vc-canvas: #141413;
+  --vc-action: #d97757;
+  --vc-on-action: #141413;
+  --vc-action-hover: #e68f73;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-site-theme="light"]) {
+    --vc-sheet: #1e1d1a;
+    --vc-fill: #282621;
+    --vc-hover: #312d27;
+    --vc-ink: #faf9f5;
+    --vc-line: #37342d;
+    --vc-clay: #f0a88e;
+    --vc-clay-tint: #3a2820;
+    --vc-control: #82796b;
+    --vc-muted: #b0aea5;
+    --vc-canvas: #141413;
+    --vc-action: #d97757;
+    --vc-on-action: #141413;
+    --vc-action-hover: #e68f73;
+  }
+}
+/* Follow V2EX's own theme and keep its layout and typography. */
+:root:root {
+  --box-background-color: var(--vc-sheet);
+  --box-background-alt-color: var(--vc-fill);
+  --box-background-hover-color: var(--vc-hover);
+  --box-foreground-color: var(--vc-ink);
+  --box-border-color: var(--vc-line);
+  --box-border-focus-color: var(--vc-clay);
+  --button-background-color: var(--vc-fill);
+  --button-background-hover-color: var(--vc-hover);
+  --button-background-active-color: var(--vc-clay-tint);
+  --button-foreground-color: var(--vc-ink);
+  --button-foreground-hover-color: var(--vc-clay);
+  --button-border-color: var(--vc-line);
+  --button-border-hover-color: var(--vc-control);
+  --link-color: var(--vc-clay);
+  --link-visited-color: var(--vc-muted);
+  --link-hover-color: var(--vc-clay);
+  --link-darker-color: var(--vc-muted);
+  --node-sidebar-hover-color: var(--vc-hover);
+  --color-foreground: var(--vc-ink);
+  --color-graphite: var(--vc-muted);
+  --color-gray: var(--vc-muted);
+  --color-fade: var(--vc-muted);
+}
+
+html body, html #Wrapper, html #Wrapper.Night { background-color: var(--vc-canvas); color: var(--vc-ink); }
+html #Top, html #Bottom { background-color: var(--vc-sheet); border-color: var(--vc-line); }
+html #Bottom { color: var(--vc-muted); }
+html #q, html .box, html .header h1 { color: var(--vc-ink); }
+html a.top:any-link, html a.tab:any-link { color: var(--vc-muted); }
+html a.topic-link:link { color: var(--vc-ink); }
+html a.topic-link:visited { color: var(--vc-muted); }
+html a:is(.top, .topic-link, .tab):hover { color: var(--vc-clay); }
+html a.tab:hover { background-color: var(--vc-hover); }
+
+html a.tab_current:any-link, html .page_current {
+  background-color: var(--vc-action);
+  color: var(--vc-on-action);
+  border-color: var(--vc-action);
+}
+html a.tab_current:hover { background-color: var(--vc-action-hover); }
+html a.node:any-link, html a.count_livid:any-link {
+  color: var(--vc-muted);
+  background-color: var(--vc-fill);
+}
+html a:is(.node, .count_livid):hover {
+  color: var(--vc-clay);
+  background-color: var(--vc-clay-tint);
+}
+html .subtle { background-color: var(--vc-fill); border-left-color: var(--vc-clay); }
+html .topic_content a:any-link, html .reply_content a:any-link { color: var(--vc-clay); }
+html :is(.topic_buttons, .cell.buttons, .inner.buttons) {
+  background-image: linear-gradient(var(--vc-sheet), var(--vc-fill));
+}
+html .super.normal.button:not(:disabled) {
+  background-color: var(--vc-fill);
+  background-image: linear-gradient(var(--vc-sheet), var(--vc-fill));
+  border-color: var(--vc-line);
+  color: var(--vc-ink);
+}
+html .super.normal.button:not(:disabled):hover {
+  background-image: linear-gradient(var(--vc-fill), var(--vc-hover));
+  color: var(--vc-clay);
+}
+
+}

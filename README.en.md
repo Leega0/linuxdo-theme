@@ -1,12 +1,33 @@
-# Claude Paper for LinuxDo
+# Claude Paper
+
+[简体中文](README.md) · **English**
+
+Each site installs and updates separately. Choose one edition per row. You can use both sites together.
+
+| Site | Userscript | User style |
+| --- | --- | --- |
+| LinuxDo | [Tampermonkey](https://raw.githubusercontent.com/Leega0/linuxdo-theme/main/linux-do-claude.user.js) | [Stylus](https://raw.githubusercontent.com/Leega0/linuxdo-theme/main/linux-do-claude.user.css) |
+| V2EX | [Tampermonkey](https://raw.githubusercontent.com/Leega0/linuxdo-theme/main/v2ex-claude.user.js) | [Stylus](https://raw.githubusercontent.com/Leega0/linuxdo-theme/main/v2ex-claude.user.css) |
+
+## Claude Paper for V2EX
+
+Give [V2EX](https://www.v2ex.com/) warm paper or dark ink colors. Only backgrounds, text, links, buttons and dividers change color. Fonts, sizes, spacing, layout and interactions stay intact.
+
+Install [Tampermonkey](https://www.tampermonkey.net/) or [Stylus](https://github.com/openstyles/stylus), open the matching V2EX link above, confirm and reload. Both editions follow the V2EX light, dark or automatic setting. Auto follows the system.
+
+Limited to `https://v2ex.com/` and `https://www.v2ex.com/`. The userscript only injects the same CSS via `GM_addStyle`. Inline replies and local titles remain exclusive to LinuxDo.
+
+| Light in Tabbit | Dark in Tabbit |
+| --- | --- |
+| ![V2EX light](docs/assets/v2ex-light.png) | ![V2EX dark](docs/assets/v2ex-dark.png) |
+
+## Claude Paper for LinuxDo
 
 **A Claude-inspired paper theme for [LINUX DO](https://linux.do/).**
 
 A warm paper background runs from the sidebar to the posts, with dark ink and terracotta accents. The theme keeps the forum’s default fonts and follows its light, dark or automatic color setting.
 
 Choose the **Stylus** user style for appearance alone, or install the **Tampermonkey** userscript to expand replies under each post and customize your local title and flair.
-
-[简体中文](README.md) · **English**
 
 [Install for Tampermonkey](https://raw.githubusercontent.com/Leega0/linuxdo-theme/main/linux-do-claude.user.js) · [Install for Stylus](https://raw.githubusercontent.com/Leega0/linuxdo-theme/main/linux-do-claude.user.css)
 
@@ -26,7 +47,7 @@ Choose the **Stylus** user style for appearance alone, or install the **Tampermo
 | Theme compatibility | Supports the Default and Horizon layouts in Discourse. |
 | Local settings | Title and flair changes stay in this browser and leave your forum account unchanged. |
 
-## Choose your edition
+## Choose your LinuxDo edition
 
 | | Tampermonkey | Stylus |
 | --- | --- | --- |
@@ -44,7 +65,7 @@ Choose the **Stylus** user style for appearance alone, or install the **Tampermo
 
 Starting with 1.5.1, Stylus and the English and Chinese interfaces of Tampermonkey show **Claude Paper for LinuxDo**. The userscript keeps **LD Claude Theme** as its base name, so other locales may show that name. If you installed from this repository, check for updates on the existing entry to avoid duplicates.
 
-## FAQ
+## LinuxDo FAQ
 
 ### How do I install the LinuxDo theme?
 
@@ -112,7 +133,7 @@ Use a current Chrome, Edge, Firefox, or Safari. The stylesheet requires modern C
 
 ## Permissions and resources
 
-The theme applies only to `https://linux.do/`. The script's only declared extension grant is `GM_addStyle`. Expanding replies reads the forum through your existing session without automatic posting. Local title and flair overrides are stored only in browser `localStorage`, never submitted to the forum, and custom flair image URLs require `https://`.
+The LinuxDo edition applies only to `https://linux.do/`. The script's only declared extension grant is `GM_addStyle`. Expanding replies reads the forum through your existing session without automatic posting. Local title and flair overrides are stored only in browser `localStorage`, never submitted to the forum, and custom flair image URLs require `https://`.
 
 To switch from the upstream version, reinstall from the links above and keep only one copy enabled.
 
@@ -123,14 +144,16 @@ Building and static checks require Node.js 18 or later, with no dependency insta
 ```powershell
 node build.mjs
 node --check linux-do-claude.user.js
+node --check v2ex-claude.user.js
 node check.mjs
 node test-identity.mjs
 ```
 
-Rebuild after source changes and commit both `linux-do-claude.user.css` and `linux-do-claude.user.js`. Checks cover shared CSS, palette values, native fonts, and update URLs.
+Rebuild after source changes and commit the affected site’s `.user.css` and `.user.js` installers. Checks cover shared CSS, palette values, native fonts, and update URLs.
 
 | File | Purpose |
 | --- | --- |
+| `v2ex.css` | V2EX colors |
 | `claude.css` | Theme styles |
 | `inline-replies.mjs` / `inline-replies.css` | Inline reply behavior and styles |
 | `local-identity.mjs` / `local-identity.css` | Local-only title and flair controls and overrides |

@@ -1,12 +1,33 @@
-# Claude Paper for LinuxDo
+# Claude Paper
+
+**简体中文** · [English](README.en.md)
+
+每个站点独立安装、独立更新。每行任选一个版本，两站可以同时使用。
+
+| 站点 | 油猴脚本 | 用户样式 |
+| --- | --- | --- |
+| LinuxDo | [Tampermonkey](https://raw.githubusercontent.com/Leega0/linuxdo-theme/main/linux-do-claude.user.js) | [Stylus](https://raw.githubusercontent.com/Leega0/linuxdo-theme/main/linux-do-claude.user.css) |
+| V2EX | [Tampermonkey](https://raw.githubusercontent.com/Leega0/linuxdo-theme/main/v2ex-claude.user.js) | [Stylus](https://raw.githubusercontent.com/Leega0/linuxdo-theme/main/v2ex-claude.user.css) |
+
+## Claude Paper for V2EX
+
+为 [V2EX](https://www.v2ex.com/) 换上暖纸色或深墨色。只调整背景、文字、链接、按钮和分隔线的颜色，保留原有字体、字号、间距、布局和交互。
+
+安装 [Tampermonkey](https://www.tampermonkey.net/) 或 [Stylus](https://github.com/openstyles/stylus)，点击表格中 V2EX 对应的链接，确认安装后刷新页面。两版效果相同，跟随 V2EX 的浅色、深色或自动设置。自动模式跟随系统。
+
+仅作用于 `https://v2ex.com/` 和 `https://www.v2ex.com/`。油猴版只用 `GM_addStyle` 加载同一份 CSS，不包含 LinuxDo 的楼中楼或头衔功能。
+
+| 浅色 · Tabbit 实测 | 深色 · Tabbit 实测 |
+| --- | --- |
+| ![V2EX light](docs/assets/v2ex-light.png) | ![V2EX dark](docs/assets/v2ex-dark.png) |
+
+## Claude Paper for LinuxDo
 
 **一款为 [LINUX DO](https://linux.do/) 打造的 Claude 风格类纸阅读主题。**
 
 暖纸色背景从侧栏延伸到正文，墨色文字搭配陶土色点缀。主题保留论坛默认字体，支持浅色、深色和自动模式。
 
 **只想换外观？** 安装 Stylus 自定义样式。**还想在原楼层展开回复或自定义头衔？** 选择 Tampermonkey（油猴脚本）版。
-
-**简体中文** · [English](README.en.md)
 
 [安装 Tampermonkey 版](https://raw.githubusercontent.com/Leega0/linuxdo-theme/main/linux-do-claude.user.js) · [安装 Stylus 版](https://raw.githubusercontent.com/Leega0/linuxdo-theme/main/linux-do-claude.user.css)
 
@@ -26,7 +47,7 @@
 | 主题兼容 | 支持 Discourse 的 Default 和 Horizon 布局。 |
 | 本地设置 | 头衔和资质仅在当前浏览器显示，不修改论坛账号。 |
 
-## 选择安装方式
+## LinuxDo 安装方式
 
 | | Tampermonkey 版 | Stylus 版 |
 | --- | --- | --- |
@@ -44,7 +65,7 @@
 
 从 1.5.1 起，Stylus 和中英文界面的 Tampermonkey 显示 **Claude Paper for LinuxDo**。油猴脚本保留原始名称 **LD Claude Theme**，其他语言界面可能仍显示旧名。已安装本仓库版本的用户请在原条目中检查更新，避免重复安装。
 
-## 常见问题 FAQ
+## LinuxDo 常见问题 FAQ
 
 ### LinuxDo 怎么安装美化主题？
 
@@ -112,7 +133,7 @@ Tampermonkey 版在点击回复数后才加载内容。回复仍保留在论坛�
 
 ## 权限与资源
 
-主题仅作用于 `https://linux.do/`。脚本声明的扩展权限只有 `GM_addStyle`。楼中楼在展开时使用现有登录会话读取本站回复，不自动发帖。本地头衔与资质设置仅保存在本机 `localStorage`，不会提交到论坛服务器，自定义资质图片地址仅允许 `https://`。
+LinuxDo 版仅作用于 `https://linux.do/`。脚本声明的扩展权限只有 `GM_addStyle`。楼中楼在展开时使用现有登录会话读取本站回复，不自动发帖。本地头衔与资质设置仅保存在本机 `localStorage`，不会提交到论坛服务器，自定义资质图片地址仅允许 `https://`。
 
 从上游版本切换时，请使用上方链接重新安装，并确保只启用一份主题。
 
@@ -123,14 +144,16 @@ Tampermonkey 版在点击回复数后才加载内容。回复仍保留在论坛�
 ```powershell
 node build.mjs
 node --check linux-do-claude.user.js
+node --check v2ex-claude.user.js
 node check.mjs
 node test-identity.mjs
 ```
 
-修改源文件后重新构建，并提交 `linux-do-claude.user.css` 与 `linux-do-claude.user.js` 两个安装文件。检查覆盖共享 CSS、配色、默认字体与更新地址。
+修改源文件后重新构建，并提交对应站点的 `.user.css` 和 `.user.js` 安装文件。检查覆盖共享 CSS、配色、默认字体与更新地址。
 
 | 文件 | 用途 |
 | --- | --- |
+| `v2ex.css` | V2EX 配色 |
 | `claude.css` | 主题样式 |
 | `inline-replies.mjs` / `inline-replies.css` | 楼中楼交互与样式 |
 | `local-identity.mjs` / `local-identity.css` | 本地头衔与资质设置及展示 |
