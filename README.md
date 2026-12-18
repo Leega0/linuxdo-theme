@@ -8,9 +8,9 @@
 
 [安装 Tampermonkey 版](https://raw.githubusercontent.com/Leega0/linuxdo-theme/main/linux-do-claude.user.js) · [安装 Stylus 版](https://raw.githubusercontent.com/Leega0/linuxdo-theme/main/linux-do-claude.user.css)
 
-![LD Claude Theme 预览：浅色与深色阅读界面，以及展开的楼中楼回复](docs/assets/theme-preview.png)
+![LINUX DO 浅色主题截图，侧栏与正文使用统一底色，楼中楼已展开两条回复](docs/assets/theme-preview.png)
 
-<sub>使用 v1.3.1 主题与楼中楼脚本在本地渲染的示例内容，不是线上论坛截图。点击图片查看大图。</sub>
+<sub>LINUX DO 真实帖子页，展示浅色模式下的楼中楼回复。点击图片查看大图。</sub>
 
 ## 为阅读留出空间
 

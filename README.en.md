@@ -8,9 +8,9 @@ Warm paper, dark ink, and terracotta accents bring a Claude-inspired reading exp
 
 [Install for Tampermonkey](https://raw.githubusercontent.com/Leega0/linuxdo-theme/main/linux-do-claude.user.js) · [Install for Stylus](https://raw.githubusercontent.com/Leega0/linuxdo-theme/main/linux-do-claude.user.css)
 
-![LD Claude Theme preview showing light and dark reading surfaces with expanded inline replies](docs/assets/theme-preview.png)
+![A LINUX DO topic in light mode with a matching sidebar and two inline replies expanded](docs/assets/theme-preview.png)
 
-<sub>Sample content rendered locally with the v1.3.1 theme and inline reply script, not a screenshot of the live forum. Click to view full size.</sub>
+<sub>Screenshot of a live LINUX DO topic with inline replies expanded in light mode. Click to view full size.</sub>
 
 ## Made for reading
 
