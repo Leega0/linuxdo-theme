@@ -1,7 +1,12 @@
 // ==UserScript==
 // @name         LD Claude Theme
+// @name:en      Claude Paper for LinuxDo
+// @name:zh      Claude Paper for LinuxDo
+// @name:zh-CN   Claude Paper for LinuxDo
+// @name:zh-TW   Claude Paper for LinuxDo
+// @name:zh-HK   Claude Paper for LinuxDo
 // @namespace    local.linux-do-claude-paper
-// @version      1.5.0
+// @version      1.5.1
 // @description  Warm paper theme with on-demand inline replies and local title/flair overrides for LINUX DO.
 // @author       Local adaptation, component styles by KIY7086
 // @license      GPL-3.0

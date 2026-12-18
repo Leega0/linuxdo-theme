@@ -38,10 +38,11 @@ assert(!css.includes('html.scheme-dark'), 'No JavaScript theme watcher should be
 assert(!/@import\b/i.test(css), 'Do not load remote CSS');
 assert(!/url\s*\(/i.test(css), 'Keep theme CSS self-contained');
 
+const displayName = 'Claude Paper for LinuxDo';
 const usercss = `/* ==UserStyle==
-@name         LD Claude Theme
+@name         ${displayName}
 @namespace    local.linux-do-claude-paper
-@version      1.5.0
+@version      1.5.1
 @description  Warm paper and terracotta theme, adapted from KIY7086/LINUX-DO-Theme.
 @author       Local adaptation, component styles by KIY7086
 @license      GPL-3.0
@@ -53,10 +54,16 @@ const usercss = `/* ==UserStyle==
 ${css}
 }
 `;
+// Keep the original userscript identity for upgrades. Localize only its display name.
 const userscript = `// ==UserScript==
 // @name         LD Claude Theme
+// @name:en      ${displayName}
+// @name:zh      ${displayName}
+// @name:zh-CN   ${displayName}
+// @name:zh-TW   ${displayName}
+// @name:zh-HK   ${displayName}
 // @namespace    local.linux-do-claude-paper
-// @version      1.5.0
+// @version      1.5.1
 // @description  Warm paper theme with on-demand inline replies and local title/flair overrides for LINUX DO.
 // @author       Local adaptation, component styles by KIY7086
 // @license      GPL-3.0

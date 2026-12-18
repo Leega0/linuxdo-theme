@@ -33,8 +33,17 @@ assert.doesNotMatch(css, /@font-face|font-family\s*:|--vc-(ui|reading|mono)\b|ur
 for (const property of ['--background-color', '--d-content-background', '--d-sidebar-background', '--d-sidebar-footer-fade']) {
   assert(css.includes(property + ': var(--vc-sheet)'), property);
 }
+const displayName = 'Claude Paper for LinuxDo';
+assert.match(script, /^\/\/ @name\s+LD Claude Theme$/m);
+for (const locale of ['en', 'zh', 'zh-CN', 'zh-TW', 'zh-HK']) {
+  assert.equal(script.match(new RegExp('@name:' + locale + '\\s+(.+)'))[1], displayName);
+}
+assert.equal(usercss.match(/^@name\s+(.+)$/m)[1], displayName);
+assert.equal(script.match(/@version\s+(\S+)/)[1], usercss.match(/@version\s+(\S+)/)[1]);
 for (const [source, ext] of [[script, 'js'], [usercss, 'css']]) {
   const url = 'https://raw.githubusercontent.com/Leega0/linuxdo-theme/main/linux-do-claude.user.' + ext;
+  assert.equal(source.match(/@namespace\s+(\S+)/)[1], 'local.linux-do-claude-paper');
+  if (ext === 'js') assert.equal(script.match(/@downloadURL\s+(\S+)/)[1], url);
   assert.equal(source.match(/@updateURL\s+(\S+)/)[1], url);
 }
 console.log('PASS: shared CSS, 13 palette pairs, unified paper, native fonts and update URLs.');

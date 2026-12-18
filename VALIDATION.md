@@ -2,6 +2,12 @@
 
 Theme checks before v1.3.0 used the public, signed-out LINUX DO site through the existing local proxy on 2026-11-28. The inline-reply feature has separate local-fixture evidence below. No account settings, posts, or replies were changed. Browser controls were exercised only in temporary test contexts.
 
+## v1.5.1 Manager display names
+
+- Compared both installers with 1.5.0. The payloads, namespace, update URLs, userscript base name, download URL, grants and site scope are unchanged. The userscript adds English and Chinese display names.
+- Simulated the [Stylus update check](https://github.com/openstyles/stylus/blob/149b601668dc02223b3ed20451b3ff441e7fc9ec/src/background/update-manager.js#L109-L245) using both UserCSS headers with mocked download, parsing, version comparison, digest and storage. The updated style kept its ID and enabled state.
+- No live extension upgrade was performed. Use the existing entry to update. Opening the renamed UserCSS as a fresh installation may create a duplicate.
+
 ## v1.5.0 Unified background and native fonts
 
 - Injected the generated CSS on LINUX DO topic 3208166 in Tabbit. The sidebar, body and post contents matched in light mode (`#fffefa`) and with a temporary dark color scheme (`#1e1d1a`).

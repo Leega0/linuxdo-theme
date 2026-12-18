@@ -42,7 +42,7 @@ Choose the **Stylus** user style for appearance alone, or install the **Tampermo
 
 **Enable only one edition.** Disable the original KIY theme and duplicate installations to avoid overlapping styles.
 
-Both editions still appear as **LD Claude Theme** in the extension manager. If you installed from this repository, your update URL is unchanged and you do not need to reinstall.
+Starting with 1.5.1, Stylus and the English and Chinese interfaces of Tampermonkey show **Claude Paper for LinuxDo**. The userscript keeps **LD Claude Theme** as its base name, so other locales may show that name. If you installed from this repository, check for updates on the existing entry to avoid duplicates.
 
 ## FAQ
 
@@ -75,11 +75,11 @@ Choose Dark in the forum’s color settings, or Auto to follow your system. Both
 
 ### What if the theme doesn’t appear?
 
-Allow the extension to access `https://linux.do/`, enable **LD Claude Theme**, disable duplicate scripts and competing styles, then reload the topic.
+Allow the extension to access `https://linux.do/`, enable **Claude Paper for LinuxDo**, disable duplicate scripts and competing styles, then reload the topic.
 
 ### How do I update or uninstall the theme?
 
-- **Updates:** both editions include GitHub update URLs. Check for updates in the existing **LD Claude Theme** entry. Automatic checks follow your extension settings. Keep only one entry enabled when upgrading from an older version.
+- **Updates:** both editions include GitHub update URLs. Check for updates in the existing entry. Automatic checks follow your extension settings. Keep only one entry enabled when upgrading from an older version.
 - **Uninstall:** disable or remove the style or script, then refresh the page.
 
 ## Read the discussion where it started
