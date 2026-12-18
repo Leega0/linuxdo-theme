@@ -1,8 +1,8 @@
-# LD Claude Theme
+# LinuxDo Theme - A Claude-inspired theme for LINUX DO
 
-**A little more paper. A little more room to read.**
+Give [LINUX DO](https://linux.do/) a warm paper background, terracotta accents and a dark mode while keeping the forum’s default fonts.
 
-Warm paper, dark ink, and terracotta accents bring a Claude-inspired reading experience to [LINUX DO](https://linux.do/). Includes light and dark modes, and in the Tampermonkey edition, on-demand inline reply discussions and local-only title/flair overrides.
+Choose the **Stylus** user style for appearance alone, or install the **Tampermonkey** userscript to expand replies under each post and customize your local title and flair.
 
 [简体中文](README.md) · **English**
 
@@ -12,13 +12,17 @@ Warm paper, dark ink, and terracotta accents bring a Claude-inspired reading exp
 
 <sub>Screenshot of a live LINUX DO topic with inline replies expanded in light mode. Click to view full size.</sub>
 
-## Made for reading
+## ✨ Features
 
-- **Warm by day, quiet after dark.** Paper and ink palettes follow the forum's Light, Dark, or Auto setting.
-- **A continuous reading surface.** The sidebar, gutters and posts share a background, with distinct hover and selection states.
-- **Keep the conversation close.** The Tampermonkey edition expands replies below a post, with nested discussions, load more, and links back to the original floor.
-- **Local title and flair overrides.** The Tampermonkey edition adds an isolated section in your account preferences page to display titles such as `种子用户` or `premium` (with the site's native holographic effect) and custom flair icons locally, without submitting anything to the forum.
-- **A familiar forum.** Navigation, chronological posts, the editor, and native text sizes stay available. Category colors and meaningful states remain distinct. Supports Default and Horizon theme layouts.
+| Feature | Details |
+| --- | --- |
+| Claude-inspired design | The sidebar, gutters and posts share one background. Category colors and selection cues stay visible. |
+| Dark mode | Follows the forum’s Light, Dark or Auto setting. |
+| Inline replies | Expand nested replies, load more or jump back to the original post. |
+| Custom titles | Choose a preset or enter your own title and pair it with a flair icon. |
+| Native fonts | Keeps forum and system font settings without downloading extra fonts. |
+| Theme compatibility | Supports the Default and Horizon layouts in Discourse. |
+| Local settings | Title and flair changes stay in this browser and leave your forum account unchanged. |
 
 ## Choose your edition
 
@@ -36,15 +40,43 @@ Warm paper, dark ink, and terracotta accents bring a Claude-inspired reading exp
 
 **Enable only one edition.** Disable the original KIY theme and duplicate installations to avoid overlapping styles.
 
-<details>
-<summary>Seeing source text, updating, or uninstalling?</summary>
+## FAQ
+
+### How do I install the LinuxDo theme?
+
+Install one browser extension, then open its matching install link above. If you see source code, use the manual steps below.
 
 - **Tampermonkey shows source text:** create a script, replace the entire template with the file, and save. Follow any extension prompt to enable script execution.
 - **Stylus shows source text:** create a style in its dashboard, choose **Import from Mozilla format**, paste the complete file, and save.
+
+### What’s the difference between Tampermonkey and Stylus?
+
+Both use the same colors. Stylus changes appearance only. Tampermonkey also adds inline replies and local profile customization. Enable just one edition.
+
+### How do I expand inline replies?
+
+With Tampermonkey enabled, click the reply count below a post. Posts without a native reply count have no expansion button.
+
+### How do I customize my title and flair?
+
+In the Tampermonkey edition, open Preferences → Account and find **本地头衔与资质（仅本机显示）**. Choose a preset or enter a title or HTTPS icon URL and press Enter. Select **恢复默认** to reset.
+
+### Can other users see my custom title?
+
+No. Changes stay in the current browser. They do not sync across devices or change forum permissions.
+
+### How do I enable dark mode?
+
+Choose Dark in the forum’s color settings, or Auto to follow your system. Both editions include dark mode.
+
+### What if the theme doesn’t appear?
+
+Allow the extension to access `https://linux.do/`, enable **LD Claude Theme**, disable duplicate scripts and competing styles, then reload the topic.
+
+### How do I update or uninstall the theme?
+
 - **Updates:** both editions include GitHub update URLs. Check for updates in the existing **LD Claude Theme** entry. Automatic checks follow your extension settings. Keep only one entry enabled when upgrading from an older version.
 - **Uninstall:** disable or remove the style or script, then refresh the page.
-
-</details>
 
 ## Read the discussion where it started
 
