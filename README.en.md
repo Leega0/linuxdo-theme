@@ -21,6 +21,8 @@ Limited to `https://v2ex.com/` and `https://www.v2ex.com/`. The userscript only 
 | --- | --- |
 | ![V2EX light](docs/assets/v2ex-light.png) | ![V2EX dark](docs/assets/v2ex-dark.png) |
 
+**Using V2EX Polish**　Claude Paper 1.0.1 follows the default light and dark themes in Polish while keeping its layout. Reload after updating. [Light preview](docs/assets/v2ex-polish-light.png) · [Dark preview](docs/assets/v2ex-polish-dark.png)
+
 ## Claude Paper for LinuxDo
 
 **A Claude-inspired paper theme for [LINUX DO](https://linux.do/).**

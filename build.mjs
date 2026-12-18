@@ -102,11 +102,12 @@ const colors = index => palette.map(row => `  ${row[0]}: ${row[index]};`).join('
 const v2CSS = `:root {
 ${colors(1)}
 }
-:root[data-site-theme="dark"] {
+:root[data-v2p-theme="dark-default"],
+:root:not([data-v2p-theme])[data-site-theme="dark"] {
 ${colors(2)}
 }
 @media (prefers-color-scheme: dark) {
-  :root:not([data-site-theme="light"]) {
+  :root:not([data-v2p-theme]):not([data-site-theme="light"]) {
 ${colors(2).replace(/^/gm, '  ')}
   }
 }
@@ -114,7 +115,7 @@ ${v2Rules}`;
 const v2Root = 'https://raw.githubusercontent.com/Leega0/linuxdo-theme/main/v2ex-claude.user.';
 const v2Meta = `@name         Claude Paper for V2EX
 @namespace    local.v2ex-claude-paper
-@version      1.0.0
+@version      1.0.1
 @description  Paper colors for V2EX, following the site's light, dark or automatic theme.
 @license      GPL-3.0
 @homepageURL  https://github.com/Leega0/linuxdo-theme

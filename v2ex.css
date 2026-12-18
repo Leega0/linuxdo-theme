@@ -63,3 +63,43 @@ html .super.normal.button:not(:disabled):hover {
   background-image: linear-gradient(var(--vc-fill), var(--vc-hover));
   color: var(--vc-clay);
 }
+
+/* Polish repeats its colors on body, including body:has(#Wrapper.Night).
+   Match those scopes without changing its layout, fonts or status colors. */
+html:root[data-v2p-theme],
+html:root[data-v2p-theme] body,
+html:root[data-v2p-theme] body:has(#Wrapper.Night) {
+  --v2p-color-background: var(--vc-canvas);
+  --v2p-color-bg-content: var(--vc-sheet);
+  --v2p-color-bg-widget: var(--vc-sheet);
+  --v2p-color-bg-search: var(--vc-fill);
+  --v2p-color-bg-search-active: var(--vc-hover);
+  --v2p-color-bg-input: var(--vc-fill);
+  --v2p-color-bg-block: var(--vc-fill);
+  --v2p-color-bg-reply: var(--vc-fill);
+  --v2p-color-bg-tabs: var(--vc-fill);
+  --v2p-color-bg-hover-btn: var(--vc-hover);
+  --v2p-color-foreground: var(--vc-ink);
+  --v2p-color-font-secondary: var(--vc-muted);
+  --v2p-color-font-tertiary: var(--vc-muted);
+  --v2p-color-font-quaternary: var(--vc-control);
+  --v2p-color-link-visited: var(--vc-muted);
+  --v2p-color-button-background: var(--vc-fill);
+  --v2p-color-button-background-hover: var(--vc-hover);
+  --v2p-color-button-foreground: var(--vc-muted);
+  --v2p-color-button-foreground-hover: var(--vc-clay);
+  --v2p-color-divider: var(--vc-line);
+  --v2p-color-border: var(--vc-line);
+  --v2p-color-input-border: var(--vc-line);
+  --v2p-color-input-border-focus: var(--vc-clay);
+  --v2p-color-main-100: var(--vc-fill);
+  --v2p-color-main-150: var(--vc-hover);
+  --v2p-color-main-200: var(--vc-line);
+  --box-background-alt-color: var(--vc-fill);
+  --box-border-color: var(--vc-line);
+}
+
+:root[data-v2p-theme] #Main .tab_current {
+  color: var(--vc-on-action);
+  background-color: var(--vc-action);
+}

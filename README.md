@@ -21,6 +21,8 @@
 | --- | --- |
 | ![V2EX light](docs/assets/v2ex-light.png) | ![V2EX dark](docs/assets/v2ex-dark.png) |
 
+**与 V2EX Polish 同时使用**　启用 Polish 的默认浅色或深色主题时，Claude Paper 跟随 Polish 的明暗设置，只调整配色。更新至 1.0.1 后刷新页面即可。[浅色预览](docs/assets/v2ex-polish-light.png) · [深色预览](docs/assets/v2ex-polish-dark.png)
+
 ## Claude Paper for LinuxDo
 
 **一款为 [LINUX DO](https://linux.do/) 打造的 Claude 风格类纸阅读主题。**

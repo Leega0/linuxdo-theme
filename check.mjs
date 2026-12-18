@@ -69,8 +69,9 @@ for (const [source, ext] of [[v2Script, 'js'], [v2Style, 'css']]) {
 assert.equal(v2Script.match(/@version\s+(\S+)/)[1], v2Style.match(/@version\s+(\S+)/)[1]);
 assert.doesNotMatch(v2, /@import|url\s*\(|@font-face/i);
 for (const [, property, value] of v2.matchAll(/(?<=[{;])\s*([\w-]+)\s*:\s*([^;{}]+);?/g)) {
-  assert.match(property, /^(?:--vc-[\w-]+|--[\w-]+-color|--color-[\w-]+|color|background-color|border(?:-left)?-color|background-image)$/);
+  assert.match(property, /^(?:--vc-[\w-]+|--[\w-]+-color|--v2p-color-[\w-]+|--color-[\w-]+|color|background-color|border(?:-left)?-color|background-image)$/);
   if (property === 'background-image') assert.match(value, /^linear-gradient\(/);
 }
+assert(v2.includes('data-v2p-theme="dark-default"'));
 assert(v2.includes('data-site-theme="dark"') && v2.includes('prefers-color-scheme: dark'));
 console.log('PASS: V2EX scope, shared color rules and independent update URLs.');

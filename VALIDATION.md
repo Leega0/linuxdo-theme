@@ -2,6 +2,12 @@
 
 Theme checks before v1.3.0 used the public, signed-out LINUX DO site through the existing local proxy on 2026-11-28. The inline-reply feature has separate local-fixture evidence below. No account settings, posts, or replies were changed. Browser controls were exercised only in temporary test contexts.
 
+## Claude Paper for V2EX 1.0.1
+
+- Loaded the public hot list and topic 1265458 in Tabbit. Applied the compiled [V2EX Polish 2.5.19 styles](https://github.com/coolpace/V2EX_Polish/tree/837eb50/apps/extension/src/styles) with its default light and dark theme markers. Omitted downloaded font faces and did not run the extension scripts.
+- Reproduced the mixed slate and paper colors with 1.0.0. With 1.0.1, both CSS load orders on the list produced matching main and sidebar cards, warm search and count backgrounds and a terracotta active tab.
+- Across 1,487 visible-width list elements, the theme changed no measured fonts, spacing or bounding rectangles. Checked topic and reply colors with and without Polish. Signed-in features and custom Polish themes were not tested.
+
 ## Claude Paper for V2EX 1.0.0
 
 - Tabbit loaded the public home page and topic 1265458 on both v2ex.com and www.v2ex.com. Injected the built CSS, temporarily switching the document theme attribute, night class and native stylesheet media without writing preferences.
