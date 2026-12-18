@@ -1,6 +1,8 @@
-# LinuxDo Theme - A Claude-inspired theme for LINUX DO
+# Claude Paper for LinuxDo
 
-Give [LINUX DO](https://linux.do/) a warm paper background, terracotta accents and a dark mode while keeping the forum’s default fonts.
+**A Claude-inspired paper theme for [LINUX DO](https://linux.do/).**
+
+A warm paper background runs from the sidebar to the posts, with dark ink and terracotta accents. The theme keeps the forum’s default fonts and follows its light, dark or automatic color setting.
 
 Choose the **Stylus** user style for appearance alone, or install the **Tampermonkey** userscript to expand replies under each post and customize your local title and flair.
 
@@ -8,7 +10,7 @@ Choose the **Stylus** user style for appearance alone, or install the **Tampermo
 
 [Install for Tampermonkey](https://raw.githubusercontent.com/Leega0/linuxdo-theme/main/linux-do-claude.user.js) · [Install for Stylus](https://raw.githubusercontent.com/Leega0/linuxdo-theme/main/linux-do-claude.user.css)
 
-![A LINUX DO topic in light mode with a matching sidebar and two inline replies expanded](docs/assets/theme-preview.png)
+![Claude Paper for LinuxDo on a topic page in light mode with a matching sidebar and two inline replies expanded](docs/assets/theme-preview.png)
 
 <sub>Screenshot of a live LINUX DO topic with inline replies expanded in light mode. Click to view full size.</sub>
 
@@ -16,7 +18,7 @@ Choose the **Stylus** user style for appearance alone, or install the **Tampermo
 
 | Feature | Details |
 | --- | --- |
-| Claude-inspired design | The sidebar, gutters and posts share one background. Category colors and selection cues stay visible. |
+| Paper-like reading surface | The sidebar, gutters and posts share one background. Category colors and selection cues stay visible. |
 | Dark mode | Follows the forum’s Light, Dark or Auto setting. |
 | Inline replies | Expand nested replies, load more or jump back to the original post. |
 | Custom titles | Choose a preset or enter your own title and pair it with a flair icon. |
@@ -39,6 +41,8 @@ Choose the **Stylus** user style for appearance alone, or install the **Tampermo
 3. Refresh LINUX DO and select Light, Dark, or Auto in the forum's existing settings.
 
 **Enable only one edition.** Disable the original KIY theme and duplicate installations to avoid overlapping styles.
+
+Both editions still appear as **LD Claude Theme** in the extension manager. If you installed from this repository, your update URL is unchanged and you do not need to reinstall.
 
 ## FAQ
 

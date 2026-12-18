@@ -1,6 +1,8 @@
-# LinuxDo Theme - LINUX DO Claude 风格美化主题
+# Claude Paper for LinuxDo
 
-为 [LinuxDo（LINUX DO）](https://linux.do/) 提供暖纸色背景、柔和的陶土色点缀和深色模式，保留论坛默认字体。
+**一款为 [LINUX DO](https://linux.do/) 打造的 Claude 风格类纸阅读主题。**
+
+暖纸色背景从侧栏延伸到正文，墨色文字搭配陶土色点缀。主题保留论坛默认字体，支持浅色、深色和自动模式。
 
 **只想换外观？** 安装 Stylus 自定义样式。**还想在原楼层展开回复或自定义头衔？** 选择 Tampermonkey（油猴脚本）版。
 
@@ -8,7 +10,7 @@
 
 [安装 Tampermonkey 版](https://raw.githubusercontent.com/Leega0/linuxdo-theme/main/linux-do-claude.user.js) · [安装 Stylus 版](https://raw.githubusercontent.com/Leega0/linuxdo-theme/main/linux-do-claude.user.css)
 
-![LINUX DO 浅色主题截图，侧栏与正文使用统一底色，楼中楼已展开两条回复](docs/assets/theme-preview.png)
+![Claude Paper for LinuxDo 浅色模式截图，侧栏与正文使用统一底色，楼中楼已展开两条回复](docs/assets/theme-preview.png)
 
 <sub>LINUX DO 真实帖子页，展示浅色模式下的楼中楼回复。点击图片查看大图。</sub>
 
@@ -16,7 +18,7 @@
 
 | 功能 | 说明 |
 | --- | --- |
-| Claude 风格美化 | 侧栏、留白和帖子背景统一，保留分类颜色和选中提示。 |
+| 类纸阅读界面 | 侧栏、留白和帖子背景统一，保留分类颜色和选中提示。 |
 | 深色模式 | 跟随论坛的浅色、深色或自动设置。 |
 | 楼中楼回复 | 点击回复数原地展开讨论，支持嵌套回复、加载更多和跳回原楼。 |
 | 自定义头衔 | 选择预设或输入文字，搭配自定义资质图标。 |
@@ -39,6 +41,8 @@
 3. 刷新 LINUX DO，通过论坛原有设置选择浅色、深色或自动模式。
 
 **只启用一个版本。** 请同时停用原版 KIY 主题或其他重复安装，避免样式叠加。
+
+两个版本在扩展管理器中仍显示为 **LD Claude Theme**。已安装本仓库版本的用户无需重新安装，更新地址不变。
 
 ## 常见问题 FAQ
 
